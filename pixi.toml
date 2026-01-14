@@ -1,0 +1,25 @@
+[workspace]
+name = "boost-cm"
+version = "0.1.0"
+description = "A project using Boost"
+channels = ["conda-forge"]
+platforms = ["win-64"]
+
+[dependencies]
+clangxx = ">=21.1.7,<22"
+lld = ">=21.1.8,<22"
+llvm-tools = ">=21.1.7,<22"
+boost = ">=1.85.0,<2"
+cmake = ">=4.2.1,<5"
+ninja = ">=1.13.2,<2"
+
+[activation.env]
+# CC="C:/Program Files/Microsoft Visual Studio/18/Community/VC/Tools/Llvm/x64/bin/clang-cl"
+# CXX="C:/Program Files/Microsoft Visual Studio/18/Community/VC/Tools/Llvm/x64/bin/clang-cl"
+CC="clang"
+CXX="clang++"
+
+[tasks]
+clean = "rm -rf build"
+configure = {cmd = "cmake -G Ninja -S . -B build -DCMAKE_BUILD_TYPE=Release", depends-on = ["clean"] }
+build = {cmd = "cmake --build build", depends-on = ["configure"] }
